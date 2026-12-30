@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sandeepal513 | Projects</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f6fb;--ink:#14213d;--soft:#52607a;--line:#c9d3e6;--accent:#1f4fd8}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101a30;--ink:#eef2fa;--soft:#a9b6d0;--line:#2c3a59;--accent:#8fb0ff}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 'Bricolage Grotesque',system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:3rem 1.25rem}
+h1{font-size:clamp(2.2rem,11vw,4.5rem);line-height:1;margin:0 0 1rem;overflow-wrap:anywhere}
+h2{margin:3rem 0 0}
+a{color:var(--accent)}
+p{margin:.3rem 0;color:var(--soft)}
+ul{list-style:none;padding:0}
+li{border-bottom:1px solid var(--line);padding:1.25rem 0}
+li>a{font-size:1.4rem;font-weight:800;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<h1 id="name">sandeepal513</h1>
+<!-- Edit this line to introduce yourself -->
+<p id="bio">Welcome. These are the projects I’ve built.</p>
+<p><a href="https://github.com/sandeepal513">View my GitHub profile</a></p>
+<h2>Projects</h2>
+<p id="status">Loading projects…</p>
+<ul id="list"></ul>
+</main>
+<script>
+const user='sandeepal513', api='https://api.github.com/users/'+user;
+const el=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
+const get=async u=>{const r=await fetch(u);if(!r.ok)throw r.status;return r.json()};
+const status=document.getElementById('status');
+get(api).then(p=>{if(p.name)document.getElementById('name').textContent=p.name;if(p.bio)document.getElementById('bio').textContent=p.bio}).catch(()=>{});
+get(api+'/repos?per_page=100&sort=pushed').then(repos=>{
+  const own=repos.filter(r=>!r.fork);
+  status.textContent=own.length?'':'No public projects yet.';
+  for(const r of own){
+    const li=el('li',''), a=el('a',r.name);
+    a.href=r.html_url;
+    li.append(a,el('p',r.description||'No description yet.'),el('p',r.language||''));
+    if(r.homepage){const d=el('a','Open live demo');d.href=/^https?:/.test(r.homepage)?r.homepage:'https://'+r.homepage;li.append(d)}
+    document.getElementById('list').append(li);
+  }
+}).catch(()=>{status.textContent='Projects couldn’t load right now. Use the GitHub profile link above.'});
+</script>
+</body>
+</html>
