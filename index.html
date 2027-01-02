@@ -130,6 +130,14 @@ h2{font-size:clamp(30px,4.4vw,44px);letter-spacing:-.03em;margin-bottom:14px}
 .contact{text-align:center;padding:70px 30px;border-radius:32px;border:1px solid var(--line);background:radial-gradient(600px 300px at 50% -10%,rgba(139,92,246,.4),transparent),linear-gradient(160deg,var(--card2),var(--card))}
 .contact h2{margin-bottom:12px}
 .contact p{color:var(--muted);max-width:520px;margin:0 auto 30px}
+.socials{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.social{display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-weight:700;font-size:14.5px;transition:.25s}
+.social:hover{transform:translateY(-3px);background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35)}
+.email-line{margin-top:26px;color:var(--muted);font-size:15px}
+.email-line a{color:var(--cyan);font-weight:700}
+.email-line a:hover{text-decoration:underline}
+.copy-btn{margin-left:10px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 13px Inter,sans-serif;cursor:pointer}
+.copy-btn:hover{background:var(--card2)}
 footer{padding:36px 0 46px;color:var(--soft);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:20px}
 footer a{color:var(--muted);font-weight:600}
 footer a:hover{color:#fff}
@@ -288,21 +296,35 @@ footer a:hover{color:#fff}
       <h2>Have an idea? <span class="grad">Let's build it.</span></h2>
       <p>Websites, web apps, mobile apps or AI tools — tell me what you're dreaming of and let's make it real.</p>
       <div class="cta" style="justify-content:center">
-        <a class="btn primary" href="https://github.com/sandeepal513" target="_blank" rel="noopener">Message me on GitHub</a>
-        <a class="btn" href="https://www.facebook.com/WatchAnimora/" target="_blank" rel="noopener">Animora on Facebook</a>
-        <a class="btn" href="https://www.youtube.com/@TheUnfinishedThoughtYT" target="_blank" rel="noopener">YouTube channel</a>
+        <a class="btn primary" href="mailto:sandeepal513@gmail.com?subject=Project%20enquiry%20from%20your%20portfolio">✉️ Email me</a>
+        <a class="btn" href="https://github.com/sandeepal513" target="_blank" rel="noopener">Message me on GitHub</a>
+      </div>
+      <p class="email-line"><a href="mailto:sandeepal513@gmail.com">sandeepal513@gmail.com</a><button class="copy-btn" id="copy-email" type="button">Copy</button></p>
+      <div class="socials">
+        <a class="social" href="https://github.com/sandeepal513" target="_blank" rel="noopener">🐙 GitHub</a>
+        <a class="social" href="https://www.youtube.com/@TheUnfinishedThoughtYT" target="_blank" rel="noopener">▶️ YouTube</a>
+        <a class="social" href="https://www.facebook.com/TheUnfinishedThought26" target="_blank" rel="noopener">📘 The Unfinished Thought</a>
+        <a class="social" href="https://www.facebook.com/WatchAnimora/" target="_blank" rel="noopener">🌸 Animora</a>
       </div>
     </div>
   </section>
 
   <footer>
     <span>© <span id="year"></span> Sandeepa Lakshan · Built with ❤️ in Sri Lanka</span>
-    <span><a href="https://github.com/sandeepal513" target="_blank" rel="noopener">GitHub</a> · <a href="#top">Back to top ↑</a></span>
+    <span><a href="mailto:sandeepal513@gmail.com">Email</a> · <a href="https://github.com/sandeepal513" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.youtube.com/@TheUnfinishedThoughtYT" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.facebook.com/WatchAnimora/" target="_blank" rel="noopener">Facebook</a> · <a href="#top">Back to top ↑</a></span>
   </footer>
 </main>
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
+
+/* Copy email */
+const copyBtn = document.getElementById('copy-email');
+if (copyBtn) copyBtn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('sandeepal513@gmail.com'); copyBtn.textContent = 'Copied ✓'; }
+  catch { copyBtn.textContent = 'sandeepal513@gmail.com'; }
+  setTimeout(() => copyBtn.textContent = 'Copy', 2000);
+});
 
 /* Typing effect */
 const roles = ['AI developer','full-stack builder','Flutter app creator','content creator','freelancer'];
