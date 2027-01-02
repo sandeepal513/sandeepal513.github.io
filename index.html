@@ -3,49 +3,381 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>sandeepal513 | Projects</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<title>Sandeepa Lakshan — AI Developer &amp; Full-Stack Builder</title>
+<meta name="description" content="Portfolio of Sandeepa Lakshan, a Sri Lankan developer building AI assistants, web apps, mobile apps and creative digital products.">
+<meta property="og:title" content="Sandeepa Lakshan — Portfolio">
+<meta property="og:description" content="I build intelligent software, modern web experiences and products people remember.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sandeepal513.github.io/">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/73809478?v=4">
+<link rel="icon" href="https://avatars.githubusercontent.com/u/73809478?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f3f6fb;--ink:#14213d;--soft:#52607a;--line:#c9d3e6;--accent:#1f4fd8}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101a30;--ink:#eef2fa;--soft:#a9b6d0;--line:#2c3a59;--accent:#8fb0ff}}
-body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 'Bricolage Grotesque',system-ui,sans-serif}
-main{max-width:46rem;margin:auto;padding:3rem 1.25rem}
-h1{font-size:clamp(2.2rem,11vw,4.5rem);line-height:1;margin:0 0 1rem;overflow-wrap:anywhere}
-h2{margin:3rem 0 0}
-a{color:var(--accent)}
-p{margin:.3rem 0;color:var(--soft)}
-ul{list-style:none;padding:0}
-li{border-bottom:1px solid var(--line);padding:1.25rem 0}
-li>a{font-size:1.4rem;font-weight:800;overflow-wrap:anywhere}
+:root{
+  --bg:#070b16; --bg2:#0b1224; --card:rgba(255,255,255,.055); --card2:rgba(255,255,255,.09);
+  --line:rgba(255,255,255,.12); --text:#f4f7ff; --muted:#a9b6d3; --soft:#7f8cab;
+  --violet:#8b5cf6; --cyan:#22d3ee; --pink:#ec4899; --gold:#fbbf24; --green:#34d399;
+  --radius:24px; --shadow:0 24px 70px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(90px);z-index:-2;opacity:.55;pointer-events:none}
+body::before{width:560px;height:560px;background:#4c1d95;top:-220px;left:-160px}
+body::after{width:520px;height:520px;background:#0e7490;bottom:-240px;right:-160px}
+.grid-bg{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse 90% 65% at 50% 0%,#000 30%,transparent 75%)}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.12;margin:0}
+.grad{background:linear-gradient(92deg,#c4b5fd,var(--cyan) 48%,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Nav */
+header{position:sticky;top:14px;z-index:50}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(9,14,28,.72);backdrop-filter:blur(16px);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.logo{display:flex;align-items:center;gap:11px;font-family:Sora,sans-serif;font-weight:800;letter-spacing:-.02em}
+.logo img{width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.35);object-fit:cover}
+.logo small{display:block;font:600 11px Inter,sans-serif;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.navlinks{display:flex;gap:26px;color:var(--muted);font-weight:600;font-size:14.5px}
+.navlinks a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid var(--line);background:var(--card);transition:.25s;cursor:pointer}
+.btn:hover{transform:translateY(-2px);background:var(--card2)}
+.btn.primary{background:linear-gradient(92deg,var(--violet),#2563eb 55%,var(--cyan));border:0;color:#fff;box-shadow:0 12px 34px rgba(99,102,241,.45)}
+.btn.small{padding:9px 18px;font-size:14px}
+
+/* Hero */
+.hero{padding:86px 0 70px;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-size:13.5px;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.hero h1{font-size:clamp(44px,7vw,78px);letter-spacing:-.035em;margin:24px 0 18px}
+.hero .role{font-size:clamp(19px,2.6vw,25px);font-weight:600;color:#dbe6ff;margin:0 0 14px}
+.hero .role .typed{color:var(--cyan)}
+.caret{display:inline-block;width:3px;height:1.05em;background:var(--cyan);vertical-align:-.15em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{color:var(--muted);font-size:17.5px;max-width:600px;margin:0 0 32px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:38px;margin-top:46px;flex-wrap:wrap}
+.stat b{display:block;font-family:Sora,sans-serif;font-size:30px;letter-spacing:-.02em}
+.stat span{color:var(--soft);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+
+.portrait{position:relative;justify-self:center;width:min(360px,86vw)}
+.portrait::before{content:"";position:absolute;inset:-18px;border-radius:38px;background:conic-gradient(from 140deg,var(--violet),var(--cyan),var(--pink),var(--gold),var(--violet));opacity:.85;filter:blur(2px);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.portrait img{position:relative;width:100%;aspect-ratio:1;object-fit:cover;border-radius:32px;display:block;border:6px solid #0b1224}
+.chip-float{position:absolute;z-index:2;padding:10px 16px;border-radius:16px;background:rgba(10,16,32,.88);border:1px solid var(--line);backdrop-filter:blur(10px);font-weight:700;font-size:14px;box-shadow:var(--shadow);animation:float 5s ease-in-out infinite}
+.chip-float small{display:block;color:var(--muted);font-weight:600;font-size:11.5px}
+.chip-a{left:-34px;bottom:52px}
+.chip-b{right:-26px;top:38px;animation-delay:-2.4s}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* Sections */
+section{padding:64px 0}
+.eyebrow{color:var(--cyan);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:12.5px;margin:0 0 12px}
+h2{font-size:clamp(30px,4.4vw,44px);letter-spacing:-.03em;margin-bottom:14px}
+.sub{color:var(--muted);max-width:640px;margin:0 0 38px;font-size:16.5px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* Featured */
+.featured{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:.3s;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--violet),var(--cyan))}
+.card:nth-child(2)::before{background:linear-gradient(90deg,var(--pink),var(--gold))}
+.card:nth-child(3)::before{background:linear-gradient(90deg,var(--cyan),var(--green))}
+.card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.28);box-shadow:var(--shadow)}
+.card .icon{font-size:34px;margin-bottom:16px}
+.card h3{font-size:21px;margin-bottom:10px}
+.card p{color:var(--muted);margin:0 0 18px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tag{padding:5px 12px;border-radius:999px;background:rgba(139,92,246,.16);border:1px solid rgba(139,92,246,.4);color:#d8ccff;font-size:12.5px;font-weight:600}
+.card .open{font-weight:700;color:var(--cyan);font-size:15px}
+.card .open:hover{text-decoration:underline}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.skill h3{font-size:16.5px;margin-bottom:14px}
+.skill ul{list-style:none;margin:0;padding:0;color:var(--muted);font-size:14.5px}
+.skill li{padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.07)}
+.skill li:last-child{border:0}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.1);margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--violet),var(--cyan));transition:width 1.2s ease}
+
+/* Projects */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filter{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:600 14px Inter,sans-serif;cursor:pointer;transition:.2s}
+.filter:hover{color:#fff}
+.filter.active{background:linear-gradient(92deg,var(--violet),#2563eb);color:#fff;border-color:transparent}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.project{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;transition:.3s}
+.project:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.3);background:var(--card2)}
+.project h3{font-size:17.5px;margin-bottom:8px;overflow-wrap:anywhere}
+.project p{color:var(--muted);font-size:14.5px;margin:0 0 18px;flex:1}
+.meta{display:flex;align-items:center;gap:16px;color:var(--soft);font-size:13px;font-weight:600}
+.lang-dot{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:-1px}
+.project .go{margin-left:auto;color:var(--cyan);font-weight:700}
+.status{color:var(--muted)}
+
+/* Journey + contact */
+.journey{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+.panel h3{font-size:21px;margin-bottom:14px}
+.panel p{color:var(--muted);margin:0 0 14px}
+.panel ul{margin:0;padding-left:20px;color:var(--muted)}
+.panel li{margin:8px 0}
+.contact{text-align:center;padding:70px 30px;border-radius:32px;border:1px solid var(--line);background:radial-gradient(600px 300px at 50% -10%,rgba(139,92,246,.4),transparent),linear-gradient(160deg,var(--card2),var(--card))}
+.contact h2{margin-bottom:12px}
+.contact p{color:var(--muted);max-width:520px;margin:0 auto 30px}
+footer{padding:36px 0 46px;color:var(--soft);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:20px}
+footer a{color:var(--muted);font-weight:600}
+footer a:hover{color:#fff}
+
+@media(max-width:920px){
+  .hero{grid-template-columns:1fr;padding-top:56px;text-align:center}
+  .hero p.lead{margin-inline:auto}.cta,.stats{justify-content:center}
+  .featured,.projects{grid-template-columns:1fr 1fr}
+  .skills{grid-template-columns:1fr 1fr}
+  .journey{grid-template-columns:1fr}
+  .navlinks{display:none}
+}
+@media(max-width:600px){
+  .featured,.projects,.skills{grid-template-columns:1fr}
+  .chip-a{left:-6px}.chip-b{right:-6px}
+  .stats{gap:24px}
+  section{padding:46px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<main>
-<h1 id="name">sandeepal513</h1>
-<!-- Edit this line to introduce yourself -->
-<p id="bio">Welcome. These are the projects I’ve built.</p>
-<p><a href="https://github.com/sandeepal513">View my GitHub profile</a></p>
-<h2>Projects</h2>
-<p id="status">Loading projects…</p>
-<ul id="list"></ul>
+<div class="grid-bg"></div>
+
+<header class="wrap">
+  <nav>
+    <a class="logo" href="#top">
+      <img src="https://avatars.githubusercontent.com/u/73809478?v=4" alt="Sandeepa Lakshan">
+      <span>Sandeepa Lakshan<small>Portfolio</small></span>
+    </a>
+    <div class="navlinks">
+      <a href="#featured">Featured</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+    </div>
+    <a class="btn primary small" href="https://github.com/sandeepal513" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <span class="badge"><span class="dot"></span> Available for freelance projects · Sri Lanka</span>
+      <h1>Hi, I'm <span class="grad">Sandeepa</span>.<br>I build software with a brain.</h1>
+      <p class="role">I'm a <span class="typed" id="typed">AI developer</span><span class="caret"></span></p>
+      <p class="lead">I create intelligent assistants, modern web apps and mobile experiences — from a Windows AI agent that sees your screen, to full-stack systems and creative content brands.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">Explore my projects ↓</a>
+        <a class="btn" href="#contact">Let's work together</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="stat-repos">14</b><span>Public repos</span></div>
+        <div class="stat"><b>6+</b><span>Years on GitHub</span></div>
+        <div class="stat"><b>3</b><span>Content brands</span></div>
+      </div>
+    </div>
+    <div class="portrait">
+      <img src="https://avatars.githubusercontent.com/u/73809478?v=4" alt="Portrait of Sandeepa Lakshan">
+      <div class="chip-float chip-a">🤖 SkyPilot-AI<small>Visual AI desktop agent</small></div>
+      <div class="chip-float chip-b">📱 Flutter + Firebase<small>Mobile app builder</small></div>
+    </div>
+  </div>
+
+  <!-- FEATURED -->
+  <section id="featured" class="reveal">
+    <p class="eyebrow">★ Featured work</p>
+    <h2>Things I'm <span class="grad">proud of</span></h2>
+    <p class="sub">A mix of AI, real products and creative brands — the work that shows where I'm heading.</p>
+    <div class="featured">
+      <article class="card">
+        <div class="icon">🛩️</div>
+        <h3>SkyPilot-AI</h3>
+        <p>A Windows desktop assistant moving beyond hardcoded commands: one visual agent that reads live screenshots, finds buttons and icons, and replans around unexpected steps without stopping.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">AI Agents</span><span class="tag">Computer Vision</span></div>
+        <a class="open" href="https://github.com/sandeepal513/SkyPilot-AI" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+      <article class="card">
+        <div class="icon">💞</div>
+        <h3>Kindred</h3>
+        <p>A dating app with profiles, matching, chat and video calls — built with Flutter and Firebase, with birthday age verification, verified email and Google sign-in.</p>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">Firebase</span><span class="tag">In progress</span></div>
+        <span class="open" style="color:var(--gold)">Currently building…</span>
+      </article>
+      <article class="card">
+        <div class="icon">🎬</div>
+        <h3>The Unfinished Thought</h3>
+        <p>A psychology content brand publishing a narrated vertical video every day at 7:00 PM on Facebook and YouTube Shorts — plus Animora, real moments continued as anime stories.</p>
+        <div class="tags"><span class="tag">Content</span><span class="tag">AI Video</span><span class="tag">Branding</span></div>
+        <a class="open" href="https://www.youtube.com/@TheUnfinishedThoughtYT" target="_blank" rel="noopener">Watch on YouTube →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="reveal">
+    <p class="eyebrow">⚡ Skills</p>
+    <h2>My <span class="grad">toolbox</span></h2>
+    <p class="sub">Languages and tools I use to take an idea from a blank page to a working product.</p>
+    <div class="skills">
+      <div class="skill"><h3>🤖 AI Development</h3>
+        <ul><li>AI agents &amp; automation</li><li>Python</li><li>Screen understanding / OCR</li><li>Prompt engineering</li></ul>
+        <div class="bar"><i data-w="88%"></i></div></div>
+      <div class="skill"><h3>🌐 Web Development</h3>
+        <ul><li>JavaScript &amp; TypeScript</li><li>MERN stack</li><li>HTML &amp; CSS</li><li>REST APIs</li></ul>
+        <div class="bar"><i data-w="85%"></i></div></div>
+      <div class="skill"><h3>📱 Mobile &amp; Desktop</h3>
+        <ul><li>Flutter &amp; Dart</li><li>Firebase Auth &amp; Firestore</li><li>Java &amp; JavaFX</li><li>MySQL</li></ul>
+        <div class="bar"><i data-w="78%"></i></div></div>
+      <div class="skill"><h3>🎨 Creative</h3>
+        <ul><li>AI video generation</li><li>Brand &amp; logo design</li><li>Social media content</li><li>Git &amp; GitHub</li></ul>
+        <div class="bar"><i data-w="82%"></i></div></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="reveal">
+    <p class="eyebrow">💻 Open source</p>
+    <h2>All my <span class="grad">GitHub projects</span></h2>
+    <p class="sub">Loaded live from GitHub — this list updates itself whenever I push something new.</p>
+    <div class="filters" id="filters"></div>
+    <p class="status" id="status">Loading projects from GitHub…</p>
+    <div class="projects" id="project-grid"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="reveal">
+    <p class="eyebrow">🌱 About me</p>
+    <h2>Builder first, <span class="grad">always learning</span></h2>
+    <p class="sub">From Negombo, Sri Lanka — turning curiosity into shipped products.</p>
+    <div class="journey">
+      <div class="panel">
+        <h3>My story</h3>
+        <p>I started on GitHub in 2020 and never really stopped building: management systems in Java, full-stack web apps with the MERN stack, and now AI-powered tools and mobile apps.</p>
+        <p>Today my focus is clear — <strong>master AI development</strong>, build more real projects, and grow as a freelancer who ships.</p>
+      </div>
+      <div class="panel">
+        <h3>2027 goals 🎯</h3>
+        <ul>
+          <li>🚀 Ship SkyPilot-AI as a true visual agent</li>
+          <li>📱 Launch the Kindred app</li>
+          <li>🧠 Master AI development, end to end</li>
+          <li>💼 Grow freelance income with real clients</li>
+          <li>💻 Earn the high-performance ASUS TUF laptop</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="reveal">
+    <div class="contact">
+      <p class="eyebrow">✉️ Contact</p>
+      <h2>Have an idea? <span class="grad">Let's build it.</span></h2>
+      <p>Websites, web apps, mobile apps or AI tools — tell me what you're dreaming of and let's make it real.</p>
+      <div class="cta" style="justify-content:center">
+        <a class="btn primary" href="https://github.com/sandeepal513" target="_blank" rel="noopener">Message me on GitHub</a>
+        <a class="btn" href="https://www.facebook.com/WatchAnimora/" target="_blank" rel="noopener">Animora on Facebook</a>
+        <a class="btn" href="https://www.youtube.com/@TheUnfinishedThoughtYT" target="_blank" rel="noopener">YouTube channel</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="year"></span> Sandeepa Lakshan · Built with ❤️ in Sri Lanka</span>
+    <span><a href="https://github.com/sandeepal513" target="_blank" rel="noopener">GitHub</a> · <a href="#top">Back to top ↑</a></span>
+  </footer>
 </main>
+
 <script>
-const user='sandeepal513', api='https://api.github.com/users/'+user;
-const el=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
-const get=async u=>{const r=await fetch(u);if(!r.ok)throw r.status;return r.json()};
-const status=document.getElementById('status');
-get(api).then(p=>{if(p.name)document.getElementById('name').textContent=p.name;if(p.bio)document.getElementById('bio').textContent=p.bio}).catch(()=>{});
-get(api+'/repos?per_page=100&sort=pushed').then(repos=>{
-  const own=repos.filter(r=>!r.fork);
-  status.textContent=own.length?'':'No public projects yet.';
-  for(const r of own){
-    const li=el('li',''), a=el('a',r.name);
-    a.href=r.html_url;
-    li.append(a,el('p',r.description||'No description yet.'),el('p',r.language||''));
-    if(r.homepage){const d=el('a','Open live demo');d.href=/^https?:/.test(r.homepage)?r.homepage:'https://'+r.homepage;li.append(d)}
-    document.getElementById('list').append(li);
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* Typing effect */
+const roles = ['AI developer','full-stack builder','Flutter app creator','content creator','freelancer'];
+const typed = document.getElementById('typed');
+let ri = 0, ci = roles[0].length, deleting = true;
+(function type(){
+  const word = roles[ri];
+  typed.textContent = word.slice(0, ci);
+  let wait = deleting ? 45 : 85;
+  if (!deleting && ci === word.length){ wait = 1600; deleting = true; }
+  else if (deleting && ci === 0){ deleting = false; ri = (ri + 1) % roles.length; wait = 350; }
+  else ci += deleting ? -1 : 1;
+  setTimeout(type, wait);
+})();
+
+/* Reveal on scroll + skill bars */
+const io = new IntersectionObserver(entries => {
+  for (const e of entries) if (e.isIntersecting){
+    e.target.classList.add('in');
+    e.target.querySelectorAll('.bar i').forEach(b => b.style.width = b.dataset.w);
+    io.unobserve(e.target);
   }
-}).catch(()=>{status.textContent='Projects couldn’t load right now. Use the GitHub profile link above.'});
+}, {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* Live GitHub projects */
+const LANG_COLORS = {Python:'#3572A5',JavaScript:'#f1e05a',TypeScript:'#3178c6',Java:'#b07219',HTML:'#e34c26',CSS:'#563d7c',Shell:'#89e051',Dart:'#00B4AB'};
+const grid = document.getElementById('project-grid');
+const statusEl = document.getElementById('status');
+const filtersEl = document.getElementById('filters');
+let repos = [], activeFilter = 'All';
+
+function render(){
+  grid.innerHTML = '';
+  const shown = repos.filter(r => activeFilter === 'All' || r.language === activeFilter);
+  if (!shown.length){ statusEl.textContent = 'No projects in this category yet.'; return; }
+  statusEl.textContent = '';
+  for (const r of shown){
+    const card = document.createElement('article'); card.className = 'project';
+    const h = document.createElement('h3'); h.textContent = r.name.replace(/[-_]/g,' ');
+    const p = document.createElement('p'); p.textContent = r.description || 'A project from my GitHub — open it to see the code and what it does.';
+    const meta = document.createElement('div'); meta.className = 'meta';
+    const lang = document.createElement('span');
+    if (r.language){
+      const dot = document.createElement('span'); dot.className = 'lang-dot';
+      dot.style.background = LANG_COLORS[r.language] || '#8b5cf6';
+      lang.append(dot, document.createTextNode(r.language));
+    }
+    const stars = document.createElement('span'); stars.textContent = '★ ' + r.stargazers_count;
+    const go = document.createElement('a'); go.className = 'go'; go.textContent = 'Open →';
+    go.href = r.html_url; go.target = '_blank'; go.rel = 'noopener';
+    meta.append(lang, stars, go);
+    card.append(h, p, meta);
+    grid.append(card);
+  }
+}
+function renderFilters(){
+  const langs = ['All', ...new Set(repos.map(r => r.language).filter(Boolean))];
+  filtersEl.innerHTML = '';
+  for (const l of langs){
+    const b = document.createElement('button');
+    b.className = 'filter' + (l === activeFilter ? ' active' : '');
+    b.textContent = l;
+    b.onclick = () => { activeFilter = l; renderFilters(); render(); };
+    filtersEl.append(b);
+  }
+}
+fetch('https://api.github.com/users/sandeepal513/repos?per_page=100&sort=pushed')
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data => {
+    repos = data.filter(r => !r.fork && r.name !== 'sandeepal513.github.io');
+    document.getElementById('stat-repos').textContent = data.filter(r => !r.fork).length;
+    renderFilters(); render();
+  })
+  .catch(() => { statusEl.innerHTML = 'Projects could not load right now — see them all on <a href="https://github.com/sandeepal513?tab=repositories" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:700">my GitHub profile</a>.'; });
 </script>
 </body>
 </html>
