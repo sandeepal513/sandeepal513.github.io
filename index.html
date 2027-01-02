@@ -111,7 +111,10 @@ h2{font-size:clamp(30px,4.4vw,44px);letter-spacing:-.03em;margin-bottom:14px}
 .filter:hover{color:#fff}
 .filter.active{background:linear-gradient(92deg,var(--violet),#2563eb);color:#fff;border-color:transparent}
 .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.project{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;transition:.3s}
+.project{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 24px 24px;display:flex;flex-direction:column;transition:.3s;overflow:hidden}
+.project .cover{margin:0 -24px 20px;aspect-ratio:2/1;background:linear-gradient(135deg,#312e81,#0e7490);overflow:hidden}
+.project .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.project:hover .cover img{transform:scale(1.05)}
 .project:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.3);background:var(--card2)}
 .project h3{font-size:17.5px;margin-bottom:8px;overflow-wrap:anywhere}
 .project p{color:var(--muted);font-size:14.5px;margin:0 0 18px;flex:1}
@@ -238,7 +241,7 @@ footer a:hover{color:#fff}
   <section id="projects" class="reveal">
     <p class="eyebrow">💻 Open source</p>
     <h2>All my <span class="grad">GitHub projects</span></h2>
-    <p class="sub">Loaded live from GitHub — this list updates itself whenever I push something new.</p>
+    <p class="sub">Loaded live from GitHub — every new public repository appears here automatically, with its own cover image.</p>
     <div class="filters" id="filters"></div>
     <p class="status" id="status">Loading projects from GitHub…</p>
     <div class="projects" id="project-grid"></div>
@@ -330,6 +333,15 @@ function render(){
   statusEl.textContent = '';
   for (const r of shown){
     const card = document.createElement('article'); card.className = 'project';
+    /* Automatic cover image: GitHub generates one for every repository,
+       so a brand-new repo gets its image with no extra work. */
+    const cover = document.createElement('div'); cover.className = 'cover';
+    const img = document.createElement('img');
+    img.src = 'https://opengraph.githubassets.com/1/' + r.full_name;
+    img.alt = r.name + ' repository preview';
+    img.loading = 'lazy';
+    img.onerror = () => cover.remove();
+    cover.append(img);
     const h = document.createElement('h3'); h.textContent = r.name.replace(/[-_]/g,' ');
     const p = document.createElement('p'); p.textContent = r.description || 'A project from my GitHub — open it to see the code and what it does.';
     const meta = document.createElement('div'); meta.className = 'meta';
@@ -343,7 +355,7 @@ function render(){
     const go = document.createElement('a'); go.className = 'go'; go.textContent = 'Open →';
     go.href = r.html_url; go.target = '_blank'; go.rel = 'noopener';
     meta.append(lang, stars, go);
-    card.append(h, p, meta);
+    card.append(cover, h, p, meta);
     grid.append(card);
   }
 }
